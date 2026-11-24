@@ -4,7 +4,7 @@ import time
 
 # Startvärdena väljer du själv.
 spelare_hp = 100
-fiende_hp = 80
+fiende_hp = 100
 
 # Ditt första kort börjar här.
 
@@ -31,11 +31,14 @@ en = [
     r"    _\ |_ "
 ]
 
+dark = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+grey = [13, 14, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28]
+
 def render(x, ex, y):
     global spelare_hp, fiende_hp
     clear()
-    sys.stdout.write(f"hp: {spelare_hp}")
-    for i in range(0, 20 - (4 + len(str(spelare_hp)))):
+    sys.stdout.write(f"{spelare_namn}: {spelare_hp}")
+    for i in range(0, 20 - (len(spelare_namn) + len(str(spelare_hp)) + 2)):
         sys.stdout.write(" ")
     sys.stdout.write(f"fiende hp: {fiende_hp}")
     sys.stdout.write("\n")
@@ -45,9 +48,12 @@ def render(x, ex, y):
 
         if y == 1 and a == 1:
             sys.stdout.write(" ")
-        sys.stdout.write(char[a])
+        if y != 4:
+            sys.stdout.write(char[a])
+        else:
+            sys.stdout.write("          ")
 
-        if y == 1 and a == 1:
+        if y == 1 or y == 2 and a == 1:
             for b in range(ex + 19 - x):
                 sys.stdout.write(" ")
         else:
@@ -59,9 +65,53 @@ def render(x, ex, y):
         sys.stdout.write("\n")
     sys.stdout.flush()
 
-def anim(x):
+def attack(speed):
+    x = 1
+    try:
+        direktion = 1
+        while True:
+            clear()
+            render(10, 0, 0)
+            #print("\n")
+            sys.stdout.write("     ")
+            for i in range(1, 41):
+                if x == i + 1:
+                    sys.stdout.write("▐")
+                elif x == i:
+                    sys.stdout.write("▌")
+                else:
+                    if i in dark:
+                        sys.stdout.write("░")
+                    elif i in grey:
+                        sys.stdout.write("▒")
+                    else:
+                        sys.stdout.write("▓")
+            sys.stdout.flush()
+            time.sleep(speed)
+            if direktion == 1:
+                x += 1
+            else:
+                x -= 1
+            if x > 39:
+                if direktion == 1:
+                    direktion = 0
+            elif x < 2:
+                if direktion == 0:
+                    direktion = 1
+    except KeyboardInterrupt:
+        pass
+        
+    if x in dark:
+        return 0
+    elif x in grey:
+        return 1
+    else:
+        return 2
+
+def anim(x, dmg):
+    global fiende_hp, spelare_hp
     if x == 0:
-        for i in range(0, 10):
+        for i in range(1, 10):
             render(10 + i, 0, 0)
             time.sleep((1.2 ** i)/10)
         for i in range(1, 3):
@@ -74,4 +124,46 @@ def anim(x):
             time.sleep(0.4)
             render(19, 0, 0)
             time.sleep(0.4)
-anim(0)
+        fiende_hp -= dmg
+        for i in range(1, 10):
+            render(19 -i, 0, 0)
+            time.sleep(((5/6) ** i)/10)
+    if x == 1:
+        for i in range(1, 10):
+            render(10, 0-i, 0)
+            time.sleep((1.2 ** i)/10)
+        for i in range(1, 3):
+            render(10, -9, 2)
+            time.sleep(0.2)
+            render(10, -9, 0)
+            time.sleep(0.2)
+        for i in range(1, 3):
+            render(10, -9, 4)
+            time.sleep(0.4)
+            render(10, -9, 0)
+            time.sleep(0.4)
+        spelare_hp -= dmg
+        for i in range(1, 10):
+            render(10, -9+i, 0)
+            time.sleep(((5/6) ** i)/10)
+
+spelare_namn = input("Vad är ditt namn?: ")
+
+#if attack(0.02) == 1 or 2:
+#    anim(0)
+
+while True:
+    damage = attack(0.02)
+    if damage == 2:
+        anim(0, 10)
+        slowPrint("Du gjorde 10 skada. ")
+    elif damage == 1:
+        anim(0, 5)
+        slowPrint("Du gjorde 5 skada. ")
+    else:
+        slowPrint("Du gjorde 0 skada. ")
+    time.sleep(1)
+    clear()
+    render(10, 0, 0)
+    slowPrint("Motståndarens tur. ")
+    

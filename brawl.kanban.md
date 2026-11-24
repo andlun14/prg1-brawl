@@ -6,12 +6,6 @@
 
 ## To Do
 
-#### Krav: spelet börjar
-<!-- id: task-1793100000002-2 -->
-namnet frågas efter, båda har HP och startvärdena syns. För stort för ett pass, dela upp det i dina egna kort
-<!-- priority: high -->
-<!-- source: main.py:1 -->
-
 #### Krav: kampen
 <!-- id: task-1793100000003-3 -->
 båda slår med slumpad skada tills någon har noll HP, i en while med and. En besegrad slår inte tillbaka. Vinnaren skrivs ut. Dela upp det
@@ -35,14 +29,21 @@ rubrikerna längst ner i readme.md. faser.md fylls i längs vägen och blir klar
 
 ## In Progress
 
-#### Lägga till lite animationer kanske
-<!-- id: task-1794303704878-89 -->
-
 #### Lägga till motståndare
 <!-- id: task-1794303583079-52 -->
 <!-- priority: high -->
 
+#### main loop
+<!-- id: task-1795514861532-73 -->
+<!-- priority: high -->
+
 ## Done
+
+#### Krav: spelet börjar
+<!-- id: task-1793100000002-2 -->
+namnet frågas efter, båda har HP och startvärdena syns. För stort för ett pass, dela upp det i dina egna kort
+<!-- priority: high -->
+<!-- source: main.py:1 -->
 
 #### Fixa spelarens rörelse
 <!-- id: task-1794303548613-35 -->
@@ -57,3 +58,6 @@ planering.md: ditt spel, planen och dina kort. Lägg in korten här. Visa lärar
 #### Forka repot
 <!-- id: task-1793100000000-0 -->
 forka och klona repot, öppna det i VS Code
+
+#### Lägga till lite animationer kanske
+<!-- id: task-1794303704878-89 -->
