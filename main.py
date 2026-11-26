@@ -166,4 +166,16 @@ while True:
     clear()
     render(10, 0, 0)
     slowPrint("Motståndarens tur. ")
-    
+    time.sleep(0.5)
+    damage = random.randint(1, 3)
+    if damage == 2:
+        anim(1, 10)
+        slowPrint("Motståndaren gjorde 10 skada. ")
+    elif damage == 1:
+        anim(1, 5)
+        slowPrint("Motståndaren gjorde 5 skada. ")
+    else:
+        slowPrint("Motståndaren ghorde 0 skada. ")
+    time.sleep(1)
+    clear()
+    render(10, 0, 0)
