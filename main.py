@@ -20,7 +20,7 @@ def clear():
 
 char = [
     r"  `o^     ",
-    r"^\/0\_+---",
+    r"^\/O\_+---",
     r"  /O\     ",
     r" _| /_    "
 ]
@@ -34,6 +34,9 @@ en = [
 dark = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
 grey = [13, 14, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28]
 
+def prGreen(x):
+    sys.stdout.write("\033[92m {}\033[00m".format(x))
+
 def render(x, ex, y):
     global spelare_hp, fiende_hp
     clear()
@@ -43,13 +46,20 @@ def render(x, ex, y):
     sys.stdout.write(f"fiende hp: {fiende_hp}")
     sys.stdout.write("\n")
     for a in range(4):
-        for b in range(x):
-            sys.stdout.write(" ")
+        if y != 5:
+            for b in range(x):
+                sys.stdout.write(" ")
+        else:
+            for b in range(x - 1):
+                sys.stdout.write(" ")
 
         if y == 1 and a == 1:
             sys.stdout.write(" ")
         if y != 4:
-            sys.stdout.write(char[a])
+            if y == 5:
+                prGreen(char[a])
+            else:
+                sys.stdout.write(char[a])
         else:
             sys.stdout.write("          ")
 
@@ -128,7 +138,7 @@ def anim(x, dmg):
         for i in range(1, 10):
             render(19 -i, 0, 0)
             time.sleep(((5/6) ** i)/10)
-    if x == 1:
+    elif x == 1:
         for i in range(1, 10):
             render(10, 0-i, 0)
             time.sleep((1.2 ** i)/10)
@@ -146,6 +156,22 @@ def anim(x, dmg):
         for i in range(1, 10):
             render(10, -9+i, 0)
             time.sleep(((5/6) ** i)/10)
+    elif x == 2:
+        for i in range(1, 3):
+            render(10, 0, 5)
+            time.sleep(0.4)
+            render(10, 0, 0)
+            time.sleep(0.4)
+
+def vinnst():
+    clear()
+    slowPrint("DU VANN1!!1!!")
+    quit()
+
+def förlust():
+    clear()
+    slowPrint("Du förlorade </3")
+    quit()
 
 spelare_namn = input("Vad är ditt namn?: ")
 
@@ -153,16 +179,41 @@ spelare_namn = input("Vad är ditt namn?: ")
 #    anim(0)
 
 while True:
-    damage = attack(0.02)
-    if damage == 2:
-        anim(0, 10)
-        slowPrint("Du gjorde 10 skada. ")
-    elif damage == 1:
-        anim(0, 5)
-        slowPrint("Du gjorde 5 skada. ")
-    else:
-        slowPrint("Du gjorde 0 skada. ")
-    time.sleep(1)
+    while True:
+        render(10, 0, 0)
+        if spelare_hp < 100:
+            bs = input("Vill du attackera eller heala?: ")
+        else:
+            bs = "attackera"
+        if bs == "heala":
+            if spelare_hp - 10 > 100:
+                spelare_hp = 100
+            else:
+                spelare_hp = spelare_hp + 10
+            anim(2, 0)
+            render(10, 0, 0)
+            slowPrint("Du fick 10 hp. ")
+            time.sleep(1)
+            break
+        elif bs == "attackera":
+            damage = attack(0.02)
+            if damage == 2:
+                anim(0, 10)
+                slowPrint("Du gjorde 10 skada. ")
+            elif damage == 1:
+                anim(0, 5)
+                slowPrint("Du gjorde 5 skada. ")
+            else:
+                render(10, 0, 0)
+                slowPrint("Du gjorde 0 skada. ")
+            time.sleep(1)
+            if fiende_hp <= 0:
+                vinnst()
+            break
+        else:
+            render(10, 0, 0)
+            slowPrint("Fel input. ")
+    
     clear()
     render(10, 0, 0)
     slowPrint("Motståndarens tur. ")
@@ -177,5 +228,7 @@ while True:
     else:
         slowPrint("Motståndaren ghorde 0 skada. ")
     time.sleep(1)
+    if spelare_hp <= 0:
+        förlust()
     clear()
     render(10, 0, 0)
