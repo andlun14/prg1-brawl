@@ -79,6 +79,7 @@ def on_release(key):
 listener = keyboard.Listener(on_press=on_press, on_release=on_release)
 listener.start()
 
+#y8 = fiende grönt hp
 #y7 = spelare grönt hp
 #y6 = fiende heal?
 #y5 = spelare heal
@@ -102,11 +103,15 @@ def render(x, ex, y):
         prGreen(spelare_hp)
     for i in range(0, 20 - (len(spelare_namn) + len(str(spelare_hp)) + 2)):
         sys.stdout.write(" ")
-    if fiende_hp >= 25:
-        sys.stdout.write(f"fiende hp: {fiende_hp}")
+    if y != 8:
+        if fiende_hp >= 25:
+            sys.stdout.write(f"fiende hp: {fiende_hp}")
+        else:
+            sys.stdout.write("fiende hp:")
+            prRed(fiende_hp)
     else:
         sys.stdout.write("fiende hp:")
-        prRed(fiende_hp)
+        prGreen(fiende_hp)
     sys.stdout.write("\n")
     for a in range(4):
         if y != 5:
@@ -129,6 +134,9 @@ def render(x, ex, y):
         if y == 1 or y == 2 and a == 1:
             for b in range(ex + 19 - x):
                 sys.stdout.write(" ")
+        elif y == 6:
+            for b in range(ex + 19 - x):
+                sys.stdout.write(" ")
         else:
             for b in range(ex + 20 - x):
                 sys.stdout.write(" ")
@@ -136,7 +144,7 @@ def render(x, ex, y):
             if y != 6:
                 sys.stdout.write(en[a])
             else:
-                prGreen(en)
+                prGreen(en[a])
 
         sys.stdout.write("\n")
     sys.stdout.flush()
@@ -228,6 +236,17 @@ def anim(x, dmg):
             time.sleep(0.4)
             render(10, 0, 0)
             time.sleep(0.4)
+    elif x == 3:
+        for i in range(1, 3):
+            render(10, 0, 6)
+            time.sleep(0.4)
+            render(10, 0, 0)
+            time.sleep(0.4)
+
+#x0 = spelare attackerar
+#x1 = fiende attackerar
+#x2 = spelare healar
+#x3 = fiende healar
 
 def combat_val(x):
     global bs, val
@@ -298,7 +317,7 @@ spelare_namn = input("Vad är ditt namn?: ")
 while True:
     while True:
         render(10, 0, 0)
-        if spelare_hp < 100:
+        if spelare_hp <= 90:
             combat_val(2)
         else:
             combat_val(1)
@@ -335,8 +354,17 @@ while True:
     render(10, 0, 0)
     slowPrint("Motståndarens tur. ")
     time.sleep(0.5)
-    damage = random.randint(1, 3)
-    if damage == 2:
+    if fiende_hp <= 90:
+        damage = random.randint(1, 4)
+    else:
+        damage = random.randint(1, 3)
+
+    if damage == 4:
+        anim(3, 0)
+        fiende_hp = fiende_hp + 10
+        render(10, 0, 8)
+        slowPrint("Motståndaren fick 10 hp.")
+    elif damage == 2:
         anim(1, 10)
         slowPrint("Motståndaren gjorde 10 skada. ")
     elif damage == 1:
