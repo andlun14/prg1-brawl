@@ -14,17 +14,8 @@ rubrikerna längst ner i readme.md. faser.md fylls i längs vägen och blir klar
 
 ## In Progress
 
-#### Lägga till motståndare
-<!-- id: task-1794303583079-52 -->
-<!-- priority: high -->
-
 #### main loop
 <!-- id: task-1795514861532-73 -->
-<!-- priority: high -->
-
-#### Krav: ett val varje tur
-<!-- id: task-1793100000004-4 -->
-spelaren väljer varje tur, minst två alternativ som du hittar på. Kraschsäkert: katt ger en ny fråga. Dela upp det
 <!-- priority: high -->
 
 #### Krav: kampen
@@ -33,6 +24,15 @@ båda slår med slumpad skada tills någon har noll HP, i en while med and. En b
 <!-- priority: high -->
 
 ## Done
+
+#### Krav: ett val varje tur
+<!-- id: task-1793100000004-4 -->
+spelaren väljer varje tur, minst två alternativ som du hittar på. Kraschsäkert: katt ger en ny fråga. Dela upp det
+<!-- priority: high -->
+
+#### Lägga till motståndare
+<!-- id: task-1794303583079-52 -->
+<!-- priority: high -->
 
 #### Krav: en for med ett syfte
 <!-- id: task-1793100000005-5 -->

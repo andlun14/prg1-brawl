@@ -1,10 +1,13 @@
 import random
 import sys
 import time
+from pynput import keyboard
 
 # Startvärdena väljer du själv.
 spelare_hp = 100
 fiende_hp = 100
+enter = 0
+val = 1
 
 # Ditt första kort börjar här.
 
@@ -31,19 +34,79 @@ en = [
     r"    _\ |_ "
 ]
 
+attackera_sprite = [
+    r"+----------+",
+    r"|attackera?|",
+    r"+----------+"
+]
+
+heala_sprite = [
+    r"+----------+",
+    r"|  heala?  |",
+    r"+----------+"
+]
+
 dark = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
 grey = [13, 14, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28]
 
 def prGreen(x):
     sys.stdout.write("\033[92m {}\033[00m".format(x))
 
+def prRed(x): 
+    sys.stdout.write("\033[91m {}\033[00m".format(x))
+
+def on_press(key):
+    global val, enter
+    if key == keyboard.Key.right:
+        if val == 1:
+            val = 2
+        else:
+            val = 1
+    if key == keyboard.Key.left:
+        if val == 1:
+            val = 2
+        else:
+            val = 1
+    if key == keyboard.Key.enter:
+        enter = 1
+    
+def on_release(key):
+    global enter
+    if key == keyboard.Key.enter:
+        time.sleep(0.05)
+        enter = 0
+
+listener = keyboard.Listener(on_press=on_press, on_release=on_release)
+listener.start()
+
+#y7 = spelare grönt hp
+#y6 = fiende heal?
+#y5 = spelare heal
+#y4 = spelare skada
+#y3 = fiende skada
+#y2 = fiende hugg
+#y1 = spelare hugg
+#y0 = normal
+
 def render(x, ex, y):
     global spelare_hp, fiende_hp
     clear()
-    sys.stdout.write(f"{spelare_namn}: {spelare_hp}")
+    if y != 7:
+        if spelare_hp >= 25:
+            sys.stdout.write(f"{spelare_namn}: {spelare_hp}")
+        else:
+            sys.stdout.write(f"{spelare_namn}:")
+            prRed(spelare_hp)
+    else:
+        sys.stdout.write(f"{spelare_namn}:")
+        prGreen(spelare_hp)
     for i in range(0, 20 - (len(spelare_namn) + len(str(spelare_hp)) + 2)):
         sys.stdout.write(" ")
-    sys.stdout.write(f"fiende hp: {fiende_hp}")
+    if fiende_hp >= 25:
+        sys.stdout.write(f"fiende hp: {fiende_hp}")
+    else:
+        sys.stdout.write("fiende hp:")
+        prRed(fiende_hp)
     sys.stdout.write("\n")
     for a in range(4):
         if y != 5:
@@ -70,7 +133,10 @@ def render(x, ex, y):
             for b in range(ex + 20 - x):
                 sys.stdout.write(" ")
         if y != 3:
-            sys.stdout.write(en[a])
+            if y != 6:
+                sys.stdout.write(en[a])
+            else:
+                prGreen(en)
 
         sys.stdout.write("\n")
     sys.stdout.flush()
@@ -163,6 +229,57 @@ def anim(x, dmg):
             render(10, 0, 0)
             time.sleep(0.4)
 
+def combat_val(x):
+    global bs, val
+    if x == 1:
+        time.sleep(0.2)
+        clear()
+        render(10, 0, 0)
+        for a in range(3):
+            for b in range(18):
+                sys.stdout.write(" ")
+            prGreen(attackera_sprite[a])
+            sys.stdout.write("\n")
+        sys.stdout.flush()
+        while True:
+            if enter == 1:
+                bs = "attackera"
+                break
+    elif x == 2:
+        time.sleep(0.2)
+        while True:
+            clear()
+            render(10, 0, 0)
+            for a in range(3):
+                for b in range(8):
+                    sys.stdout.write(" ")
+                if val == 1:
+                    prGreen(attackera_sprite[a])
+                else:
+                    sys.stdout.write(" ")
+                    sys.stdout.write(attackera_sprite[a])
+                if val != 2:
+                    for b in range(10):
+                        sys.stdout.write(" ")
+                else:
+                    for b in range(9):
+                        sys.stdout.write(" ")
+                if val == 2:
+                    prGreen(heala_sprite[a])
+                else:
+                    sys.stdout.write(heala_sprite[a])
+                sys.stdout.write("\n")
+
+            if enter == 1:
+                if val == 1:
+                    bs = "attackera"
+                else:
+                    bs = "heala"
+                break
+            time.sleep(0.05)
+        
+#22
+
 def vinnst():
     clear()
     slowPrint("DU VANN1!!1!!")
@@ -182,16 +299,16 @@ while True:
     while True:
         render(10, 0, 0)
         if spelare_hp < 100:
-            bs = input("Vill du attackera eller heala?: ")
+            combat_val(2)
         else:
-            bs = "attackera"
+            combat_val(1)
         if bs == "heala":
             if spelare_hp - 10 > 100:
                 spelare_hp = 100
             else:
                 spelare_hp = spelare_hp + 10
             anim(2, 0)
-            render(10, 0, 0)
+            render(10, 0, 7)
             slowPrint("Du fick 10 hp. ")
             time.sleep(1)
             break
@@ -226,7 +343,7 @@ while True:
         anim(1, 5)
         slowPrint("Motståndaren gjorde 5 skada. ")
     else:
-        slowPrint("Motståndaren ghorde 0 skada. ")
+        slowPrint("Motståndaren gjorde 0 skada. ")
     time.sleep(1)
     if spelare_hp <= 0:
         förlust()
