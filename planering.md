@@ -15,14 +15,22 @@ Skriv några meningar. Idén får ändras längs vägen, och då skriver du vad 
 Tänk igenom dessa steg på samma sätt som vi har gjort spårningen tillsammans på tavlan. Vilka variabler behöver du? Vilka villkor? Vad ska de göra? Vad sker i nästa steg/rad?
 
 1. Var börjar programmet, och vad finns innan första turen?
+Programmet frågar efter namnet och sedan frågar om man vill ha en genomgång/tutorial om hur spelet funkar.
 2. Vad händer inuti en tur, i vilken ordning?
+Spelaren kan slå eller heala och efter det kan fienden antingen attackera eller heala.
 3. Vad avgör om det blir en tur till?
+Hela spelets logik är i en while true loop så det fortsätter tills någons hp är 0 eller under som då kallar en funktion som slutar programmet och visar vem som van.
 4. Vad händer efter sista turen?
+Det skrivs ut vem som van eller möjligtvis en lite animation.
 
 ## Min plan
 
 Rita ett flödesschema på papper och lägg in ett foto här, eller skriv pseudokod: programmets steg
 med vanliga ord, en rad per steg, utan att bry dig om Python.
+
+
+[Start] --> [input: namn] --> while hp > 0 ([spelare attackerar eller healar] --> [fiende attackerar eller healar]) --> [slutanimation eller en simple print om vem som vann]
+
 
 (Foto av flödesschemat, eller pseudokoden.)
 

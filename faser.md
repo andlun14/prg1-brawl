@@ -16,13 +16,19 @@ Vem ska spela, och vad ska spelet klara? Vad gör att någon vill spela en gång
 Titta på minst ett annat spel med turer, i en terminal, på mobilen eller ett brädspel. Vad tar du
 med dig, och vad gör du inte likadant?
 
+Jag kollade lite och tog med mig hur det ofta används ascii art samt olika färger i terminalen.
+
 ## Förslag
 
 Hänvisa till din plan i planering.md. Vilken idé valde du bort, och varför?
 
+Jag tänkte först att det skulle vara en fäktningsspel så jag började med att göra så att man kan röra sin karaktär sida till sida men piltangenter men sen så valde jag bort det för samma mekanik som jag använde till textäventyret då jag tyckte att det skulle bli bättre.
+
 ## Konstruera
 
 Hur växte spelet fram? Peka på några commits. Vilket kort tog längst tid?
+
+Det kortet som tog längst tid var att fixa main loopen då jag alltid behövde lägga till i den när jag lade till mer logik i spelet som t.ex. hur motståndaren nu kan själv heala samt alla animationer som hänger med det.
 
 ## Testa
 

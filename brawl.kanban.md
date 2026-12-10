@@ -6,24 +6,24 @@
 
 ## To Do
 
-#### Krav: readme och faserna
-<!-- id: task-1793100000006-6 -->
-rubrikerna längst ner i readme.md. faser.md fylls i längs vägen och blir klar sist
-<!-- priority: high -->
-<!-- source: faser.md:1 -->
-
 ## In Progress
 
 #### main loop
 <!-- id: task-1795514861532-73 -->
 <!-- priority: high -->
 
+#### Krav: readme och faserna
+<!-- id: task-1793100000006-6 -->
+rubrikerna längst ner i readme.md. faser.md fylls i längs vägen och blir klar sist
+<!-- priority: high -->
+<!-- source: faser.md:1 -->
+
+## Done
+
 #### Krav: kampen
 <!-- id: task-1793100000003-3 -->
 båda slår med slumpad skada tills någon har noll HP, i en while med and. En besegrad slår inte tillbaka. Vinnaren skrivs ut. Dela upp det
 <!-- priority: high -->
-
-## Done
 
 #### Krav: ett val varje tur
 <!-- id: task-1793100000004-4 -->

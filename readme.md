@@ -112,7 +112,7 @@ gjorde.
 
 ## Vad programmet gör
 
-Två meningar.
+Programmet skriver ut några ascii karaktärer med lite animationer. Programmet loopar och låter dig attackera din motståndare och låter din motståndare attackera dig tills någon är död.
 
 ## Mönster jag använde
 
@@ -124,7 +124,7 @@ Vilka kort hittade du på själv, och varför just de?
 
 ## AI jag använde
 
-Prompten, vad du fick och vad du ändrade. Använde du ingen AI, skriv det.
+Använde kod från textäventyret som jag då använt ai för att använda keyboardinterrupt för att pricka av vars siktet landar. Resten av den koden skrev jag själv. Förutom det så använde jag bara AI för att få pynput att funka när jag testade spelar kontroll när jag började projektet men det slutade med att jag inte använde det (se control_test.py). 
 
 ## Det som var svårast
 
@@ -132,8 +132,8 @@ Vilket kort tog längst tid, och hur löste du det?
 
 ## Om jag hade mer tid
 
-Minst en sak du skulle vilja förbättra.
+Jag skulle 100% vela lägga till mer alternativ med striden som mer vapen och göra det svårare.
 
 ## Varför `while` och inte `for` i kampen?
 
-Vad är det i _problemet_, inte i koden, som avgör valet?
+Man skulle kunna använda for i kampen om man ville göra så att man måste vinna inom en viss mängd rundor men while är bättre då det kan fortsätta så länge en eller fler "conditions" är sanna. Då är det mycket lättare att t.ex. köra while hp > 0 som automatiskt slutar när man förlorat.
